@@ -7,23 +7,10 @@ export const company = {
   address: {
     street: 'Lingerton Lodge Castleton',
     locality: 'Lochgilphead',
+    region: 'Argyll',
     postcode: 'PA31 8RU',
     country: 'United Kingdom',
     countryCode: 'GB',
   },
 };
 
-/** Format a date the way the site writes them: "20 July 2026". */
-export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
-}
-
-/** ISO date (YYYY-MM-DD) for sitemap lastmod values. */
-export function isoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}

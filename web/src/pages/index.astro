@@ -4,7 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { company } from '../site';
 
 const description =
-  'Natuvea is a design and development studio building end-to-end encrypted messaging infrastructure for developers.';
+  'Natuvea is a small design and development studio in Argyll, Scotland, building end-to-end encrypted messaging infrastructure with formal proofs written in Lean.';
 
 const organization = {
   '@context': 'https://schema.org',
@@ -19,6 +19,7 @@ const organization = {
     '@type': 'PostalAddress',
     streetAddress: company.address.street,
     addressLocality: company.address.locality,
+    addressRegion: company.address.region,
     postalCode: company.address.postcode,
     addressCountry: company.address.countryCode,
   },
@@ -40,17 +41,8 @@ const organization = {
       <img class="logo-dark" src="/logo-dark.svg" alt="Natuvea wordmark">
       <div class="divider" role="separator" aria-hidden="true"></div>
       <p class="tagline">Thoughtful design and development.<br>Crafted with care, built to last.</p>
-      <p class="philosophy">A small studio in Scotland, currently building<br>end-to-end encrypted messaging infrastructure.</p>
+      <p class="philosophy">A small studio in Argyll, Scotland, currently building end-to-end encrypted messaging infrastructure, with formal proofs written in Lean.</p>
     </div>
   </div>
-  <section class="band">
-    <h2>What we make</h2>
-    <p>Natuvea designs and builds its own products. The current one is messaging infrastructure for developers: realtime chat that is end-to-end encrypted by default, with SDKs across five platforms, built and tested against evidence we can show.</p>
-    <div class="band-links">
-      <a href="/product.html">The product</a>
-      <a href="/studio.html">The studio</a>
-      <a href="/journal/">Journal</a>
-    </div>
-  </section>
   <SiteFooter />
 </BaseLayout>
