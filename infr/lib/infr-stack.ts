@@ -35,7 +35,8 @@ export class InfrStack extends cdk.Stack {
       region: 'us-east-1',
     });
 
-    // Edge rewrites: 301 www to the apex host, and serve index.html for
+    // Edge rewrites: 301 www to the apex host, 301 the retired product,
+    // studio and journal pages to the home page, and serve index.html for
     // directory URLs (defaultRootObject only covers "/")
     const indexRewrite = new cloudfront.Function(this, 'IndexRewrite', {
       code: cloudfront.FunctionCode.fromInline(
@@ -47,6 +48,15 @@ export class InfrStack extends cdk.Stack {
               'statusCode: 301,' +
               "statusDescription: 'Moved Permanently'," +
               "headers: { location: { value: 'https://natuvea.com' + req.uri } }" +
+            '};' +
+          '}' +
+          "var uri = req.uri;" +
+          "if (uri === '/product.html' || uri === '/studio.html' ||" +
+              " uri === '/journal' || uri.indexOf('/journal/') === 0) {" +
+            'return {' +
+              'statusCode: 301,' +
+              "statusDescription: 'Moved Permanently'," +
+              "headers: { location: { value: 'https://natuvea.com/' } }" +
             '};' +
           '}' +
           "if (req.uri.endsWith('/')) { req.uri += 'index.html'; }" +

@@ -6,7 +6,7 @@ Source for [natuvea.com](https://natuvea.com/), the website for Natuvea Ltd, a d
 
 | Path | Description |
 | --- | --- |
-| [`web/`](web/) | The website, an [Astro](https://astro.build/) project that builds to static HTML: the landing page, product, studio, privacy, and contact pages, and the journal. Journal posts are Markdown files in `web/src/content/journal/`; the sitemap is generated at build time. |
+| [`web/`](web/) | The website, an [Astro](https://astro.build/) project that builds to static HTML: the landing, contact, and privacy pages; the sitemap is generated at build time. The old product, studio, and journal URLs are 301-redirected to the home page at the edge (see `infr/`). |
 | [`infr/`](infr/) | AWS CDK infrastructure (TypeScript) that hosts the site on S3 + CloudFront with a Route 53 domain and ACM certificate. |
 
 ## Website
@@ -25,9 +25,8 @@ Layout:
 
 | Path | Description |
 | --- | --- |
-| `src/pages/` | One `.astro` file per page. Output URLs mirror the source tree (`product.astro` becomes `/product.html`, `journal/index.astro` becomes `/journal/`), so existing links keep working. |
-| `src/pages/journal/[slug].astro` | Renders each journal post; `sitemap.xml.ts` generates the sitemap from the pages and posts. |
-| `src/content/journal/` | Journal posts as Markdown with `title`, `date`, `description`, and optional `ogDescription` front matter. The journal index and sitemap pick new posts up automatically. |
+| `src/pages/` | One `.astro` file per page. Output URLs mirror the source tree (`contact.astro` becomes `/contact.html`), so existing links keep working. |
+| `src/pages/sitemap.xml.ts` | Generates the sitemap from the list of pages. |
 | `src/layouts/` | `BaseLayout` carries the shared `<head>` (metadata, favicons, fonts, Open Graph); `ProseLayout` is the two-column title-and-copy page. |
 | `src/components/` | Site header and footer. Navigation is defined once in `src/nav.ts`. |
 | `src/styles/global.css` | The site stylesheet, bundled and content-hashed by the build. |
