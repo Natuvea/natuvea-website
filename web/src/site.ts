@@ -3,6 +3,7 @@ export const company = {
   name: 'Natuvea Ltd',
   number: 'SC827506',
   email: 'info@natuvea.com',
+  github: 'https://github.com/Natuvea',
   foundingDate: '2024-10-31',
   address: {
     street: 'Lingerton Lodge Castleton',
