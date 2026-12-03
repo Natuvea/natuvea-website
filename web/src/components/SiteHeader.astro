@@ -5,13 +5,17 @@ interface Props {
   current?: NavKey;
 }
 const { current } = Astro.props;
+// The page's own heading already names it, so don't repeat it as a link.
+const links = primaryNav.filter((item) => item.key !== current);
 ---
 
 <header class="site-header">
   <a class="home-link" href="/" aria-label="Natuvea home"><img src="/logo.png" alt="Natuvea logo"></a>
-  <nav class="site-nav" aria-label="Primary">
-    {primaryNav.map((item) => (
-      <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>
-    ))}
-  </nav>
+  {links.length > 0 && (
+    <nav class="site-nav" aria-label="Primary">
+      {links.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+  )}
 </header>
