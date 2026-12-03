@@ -1,0 +1,28 @@
+---
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { company } from '../site';
+---
+
+<ProseLayout
+  title="Legal | Natuvea"
+  description="Company details for Natuvea Ltd, and credits and trademark notices for images used on natuvea.com."
+  path="/legal.html"
+  current="legal"
+  heading="Legal"
+  meta="Last updated 3 December 2026"
+  ogDescription="Company details, image credits and trademark notices."
+>
+  <h2>Company</h2>
+  <p>natuvea.com is operated by {company.name}, a company registered in Scotland, number {company.number}. Registered office: {company.address.street}, {company.address.locality}, {company.address.region}, {company.address.postcode}, {company.address.country}. Contact: <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+
+  <h2>Image credits</h2>
+  <ul>
+    <li>Rust logo &copy; Rust Foundation, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recoloured.</li>
+    <li>Lean logo via Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Lean_logo2.svg">public domain</a>.</li>
+    <li>Aeneas image: fresco from Pompeii, Naples National Archaeological Museum, photo by Marie-Lan Nguyen, <a href="https://commons.wikimedia.org/wiki/File:Aeneas_wounded_MAN_Napoli_Inv9009.jpg">public domain</a>.</li>
+    <li>The other card backgrounds are original artwork by {company.name}.</li>
+  </ul>
+
+  <h2>Trademarks</h2>
+  <p>Rust and Lean are trademarks of the Rust Foundation and the Lean FRO. Other product names on this site belong to their owners. Their use here describes the tools our products are built with and does not imply endorsement.</p>
+</ProseLayout>
