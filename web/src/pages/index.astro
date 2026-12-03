@@ -25,6 +25,19 @@ const organization = {
     addressCountry: company.address.countryCode,
   },
 };
+
+// Tools section: what each one is, in our words. Rust and Lean show their
+// logos from Wikimedia Commons (Rust: CC BY 4.0, credited below the grid;
+// Lean: public domain). Aeneas is a public-domain photo of the Pompeii
+// fresco. The other backgrounds are our own artwork.
+const builtWith = [
+  { name: 'Rust', href: 'https://www.rust-lang.org/', note: 'The language the products are written in', image: '/built-with/rust.svg', logo: '/built-with/rust-logo.svg' },
+  { name: 'Aeneas', href: 'https://github.com/AeneasVerif/aeneas', note: 'Translates Rust into Lean for proof', image: '/built-with/aeneas.jpg' },
+  { name: 'Lean', href: 'https://lean-lang.org/', note: 'Proof assistant where proofs are machine-checked', image: '/built-with/lean.svg', logo: '/built-with/lean-logo.svg' },
+  { name: 'Mathlib', href: 'https://leanprover-community.github.io/', note: 'The community mathematics library for Lean', image: '/built-with/mathlib.svg' },
+  { name: 'Z3', href: 'https://github.com/Z3Prover/z3', note: 'Automated SMT solver from Microsoft Research', image: '/built-with/z3.svg' },
+  { name: 'Cedar', href: 'https://www.cedarpolicy.com/', note: 'Authorization policy language with verified semantics', image: '/built-with/cedar.svg' },
+];
 ---
 
 <BaseLayout
@@ -48,5 +61,19 @@ const organization = {
       </a>
     </div>
   </div>
+  <section class="built-with" aria-labelledby="built-with-heading">
+    <h2 id="built-with-heading">Built with</h2>
+    <ul class="tool-grid">
+      {builtWith.map((tool) => (
+        <li>
+          <a class="tool-card" href={tool.href} rel="noopener" style={`--card-image: url('${tool.image}')${tool.logo ? `; --card-logo: url('${tool.logo}')` : ''}`}>
+            <span class="tool-name">{tool.name}</span>
+            <span class="tool-note">{tool.note}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="built-with-credit">Rust logo &copy; Rust Foundation, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recoloured. Rust and Lean are trademarks of the Rust Foundation and the Lean FRO; their use here does not imply endorsement. Aeneas image: fresco from Pompeii, Naples National Archaeological Museum, photo by Marie-Lan Nguyen, <a href="https://commons.wikimedia.org/wiki/File:Aeneas_wounded_MAN_Napoli_Inv9009.jpg">public domain</a>.</p>
+  </section>
   <SiteFooter />
 </BaseLayout>
