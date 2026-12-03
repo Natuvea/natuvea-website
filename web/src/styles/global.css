@@ -260,6 +260,8 @@ body.page .meta {
 
 footer {
   width: 100%;
+  /* Push to the bottom of the window when the page is shorter than it */
+  margin-top: auto;
   text-align: center;
   padding: 32px;
   background: rgba(0, 0, 0, 0.15);
