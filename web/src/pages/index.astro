@@ -4,7 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { company } from '../site';
 
 const description =
-  'Natuvea is a design and development studio in Argyll, Scotland, building products backed by formal proofs in Lean and the Z3 solver.';
+  'Natuvea is a design and development studio in Argyll, Scotland, building products backed by machine-checked proofs.';
 
 const organization = {
   '@context': 'https://schema.org',
@@ -27,15 +27,15 @@ const organization = {
 };
 
 // Tools section: what each one is, in our words. Rust and Lean show their
-// logos from Wikimedia Commons (Rust: CC BY 4.0; Lean: public domain), and
-// Cedar its tree mark (Apache-2.0); credits are on /legal.html. Aeneas is a public-domain photo of the Pompeii
+// logos from Wikimedia Commons (Rust: CC BY 4.0; Lean: public domain),
+// Cedar its tree mark (Apache-2.0) and Z3 the Z3 Guide logo (MIT); credits
+// and trademark notes are on /legal.html. Aeneas is a public-domain photo of the Pompeii
 // fresco. The other backgrounds are our own artwork.
 const builtWith = [
   { name: 'Rust', href: 'https://www.rust-lang.org/', note: 'The language the products are written in', image: '/built-with/rust.svg', logo: '/built-with/rust-logo.svg' },
   { name: 'Aeneas', href: 'https://github.com/AeneasVerif/aeneas', note: 'Translates Rust into Lean for proof', image: '/built-with/aeneas.jpg' },
   { name: 'Lean', href: 'https://lean-lang.org/', note: 'Proof assistant where proofs are machine-checked', image: '/built-with/lean.svg', logo: '/built-with/lean-logo.svg' },
-  { name: 'Mathlib', href: 'https://leanprover-community.github.io/', note: 'The community mathematics library for Lean', image: '/built-with/mathlib.svg' },
-  { name: 'Z3', href: 'https://github.com/Z3Prover/z3', note: 'Automated SMT solver from Microsoft Research', image: '/built-with/z3.svg' },
+  { name: 'Z3', href: 'https://github.com/Z3Prover/z3', note: 'Automated SMT solver from Microsoft Research', image: '/built-with/z3.svg', logo: '/built-with/z3-logo.png' },
   { name: 'Cedar', href: 'https://www.cedarpolicy.com/', note: 'Authorization policy language with verified semantics', image: '/built-with/cedar.svg', logo: '/built-with/cedar-logo.svg' },
 ];
 ---
@@ -55,7 +55,7 @@ const builtWith = [
       <img class="logo-dark" src="/logo-dark.svg" alt="Natuvea wordmark">
       <div class="divider" role="separator" aria-hidden="true"></div>
       <p class="tagline">Thoughtful design and development.<br>Crafted with care, built to last.</p>
-      <p class="philosophy">A studio in Argyll, Scotland, building products backed by formal proofs in Lean and Z3.</p>
+      <p class="philosophy">A studio in Argyll, Scotland, building products backed by machine-checked proofs.</p>
       <a class="social-link" href={company.github} aria-label="Natuvea on GitHub" rel="me">
         <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
