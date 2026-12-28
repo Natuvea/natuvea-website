@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import serifFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
 
 interface Props {
   /** Document <title>. */
@@ -33,8 +34,6 @@ const {
 
 const canonical = path ? new URL(path, Astro.site).href : undefined;
 const ogImage = new URL('/og-image.png', Astro.site).href;
-const fontHref =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap';
 ---
 
 <!DOCTYPE html>
@@ -53,10 +52,7 @@ const fontHref =
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1d1d1b">
 
-  <link rel="preload" href={fontHref} as="style">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href={fontHref} rel="stylesheet">
+  <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin>
 
   {!noindex && (
     <>

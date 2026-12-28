@@ -3,7 +3,7 @@ import { footerNav } from '../nav';
 ---
 
 <footer>
-  &copy; Natuvea Ltd <span id="year"></span> <span>&middot;</span> Company SC827506
+  &copy; Natuvea Ltd <span id="year">{new Date().getFullYear()}</span> <span>&middot;</span> Company SC827506
   <div class="footer-nav">
     {footerNav.map((item, i) => (
       <>
@@ -13,4 +13,5 @@ import { footerNav } from '../nav';
     ))}
   </div>
 </footer>
-<script is:inline>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- A file rather than inline, so the content security policy can refuse inline scripts -->
+<script is:inline src="/year.js" defer></script>

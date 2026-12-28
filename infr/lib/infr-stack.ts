@@ -36,8 +36,9 @@ export class InfrStack extends cdk.Stack {
     });
 
     // Edge rewrites: 301 www to the apex host, 301 the retired product,
-    // studio and journal pages to the home page, and serve index.html for
-    // directory URLs (defaultRootObject only covers "/")
+    // studio and journal pages to the home page, 301 extensionless page URLs
+    // to their .html file, and serve index.html for directory URLs
+    // (defaultRootObject only covers "/")
     const indexRewrite = new cloudfront.Function(this, 'IndexRewrite', {
       code: cloudfront.FunctionCode.fromInline(
         'function handler(event) {' +
@@ -59,10 +60,48 @@ export class InfrStack extends cdk.Stack {
               "headers: { location: { value: 'https://natuvea.com/' } }" +
             '};' +
           '}' +
+          "if (/^\\/(contact|privacy|legal)\\/?$/.test(uri)) {" +
+            'return {' +
+              'statusCode: 301,' +
+              "statusDescription: 'Moved Permanently'," +
+              "headers: { location: { value: 'https://natuvea.com' + uri.replace(/\\/$/, '') + '.html' } }" +
+            '};' +
+          '}' +
           "if (req.uri.endsWith('/')) { req.uri += 'index.html'; }" +
           'return req;' +
         '}'
       ),
+    });
+
+    // Security headers. The site loads nothing from other origins and runs no
+    // inline script; 'unsafe-inline' styles are the tool cards' style attributes.
+    const securityHeaders = new cloudfront.ResponseHeadersPolicy(this, 'SecurityHeaders', {
+      securityHeadersBehavior: {
+        contentSecurityPolicy: {
+          contentSecurityPolicy: [
+            "default-src 'none'",
+            "script-src 'self'",
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data:",
+            "font-src 'self'",
+            "base-uri 'none'",
+            "form-action 'none'",
+            "frame-ancestors 'none'",
+          ].join('; '),
+          override: true,
+        },
+        strictTransportSecurity: {
+          accessControlMaxAge: cdk.Duration.days(365),
+          includeSubdomains: false,
+          override: true,
+        },
+        contentTypeOptions: { override: true },
+        frameOptions: { frameOption: cloudfront.HeadersFrameOption.DENY, override: true },
+        referrerPolicy: {
+          referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN,
+          override: true,
+        },
+      },
     });
 
     // CloudFront distribution
@@ -70,6 +109,7 @@ export class InfrStack extends cdk.Stack {
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(siteBucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+        responseHeadersPolicy: securityHeaders,
         functionAssociations: [{
           function: indexRewrite,
           eventType: cloudfront.FunctionEventType.VIEWER_REQUEST,
@@ -100,13 +140,30 @@ export class InfrStack extends cdk.Stack {
       target: route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(distribution)),
     });
 
-    // Deploy the built site (web/dist, produced by `npm run build` in web/) to S3
-    new s3deploy.BucketDeployment(this, 'DeploySite', {
-      sources: [s3deploy.Source.asset(path.join(__dirname, '../../web/dist'))],
+    // Deploy the built site (web/dist, produced by `npm run build` in web/) to S3.
+    // Files under _astro/ have content-hashed names, so browsers may keep them
+    // for a year. They go up first and old ones are not pruned, so a page never
+    // points at a stylesheet that is missing.
+    const site = s3deploy.Source.asset(path.join(__dirname, '../../web/dist'));
+    const deployAssets = new s3deploy.BucketDeployment(this, 'DeployAssets', {
+      sources: [site],
       destinationBucket: siteBucket,
+      exclude: ['*'],
+      include: ['_astro/*'],
+      prune: false,
+      cacheControl: [s3deploy.CacheControl.fromString('public, max-age=31536000, immutable')],
+    });
+
+    // Everything else keeps its name between deploys, so browsers revalidate it.
+    const deploySite = new s3deploy.BucketDeployment(this, 'DeploySite', {
+      sources: [site],
+      destinationBucket: siteBucket,
+      exclude: ['_astro/*'],
+      cacheControl: [s3deploy.CacheControl.fromString('public, max-age=0, must-revalidate')],
       distribution,
       distributionPaths: ['/*'],
     });
+    deploySite.node.addDependency(deployAssets);
 
     // Outputs
     new cdk.CfnOutput(this, 'DistributionDomainName', {
