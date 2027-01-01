@@ -156,6 +156,7 @@ h1.page-title {
   line-height: 1.7;
   letter-spacing: 0.02em;
 }
+.contact-details .phone { font-variant-numeric: lining-nums; }
 .contact-details .value a { border-bottom: 1px solid var(--accent); transition: color 0.3s ease; }
 .contact-details .value a:hover { color: var(--text-full); }
 
