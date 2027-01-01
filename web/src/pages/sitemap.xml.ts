@@ -8,7 +8,7 @@ type Entry = { path: string; lastmod: string; changefreq: string; priority: stri
 const staticPages: Entry[] = [
   { path: '/', lastmod: '2027-01-01', changefreq: 'monthly', priority: '1.0' },
   { path: '/contact.html', lastmod: '2027-01-01', changefreq: 'monthly', priority: '0.7' },
-  { path: '/privacy.html', lastmod: PAGES_LASTMOD, changefreq: 'yearly', priority: '0.3' },
+  { path: '/privacy.html', lastmod: '2027-01-01', changefreq: 'yearly', priority: '0.3' },
   { path: '/legal.html', lastmod: PAGES_LASTMOD, changefreq: 'yearly', priority: '0.2' },
 ];
 
