@@ -6,8 +6,8 @@ const PAGES_LASTMOD = '2026-12-28';
 type Entry = { path: string; lastmod: string; changefreq: string; priority: string };
 
 const staticPages: Entry[] = [
-  { path: '/', lastmod: PAGES_LASTMOD, changefreq: 'monthly', priority: '1.0' },
-  { path: '/contact.html', lastmod: PAGES_LASTMOD, changefreq: 'monthly', priority: '0.7' },
+  { path: '/', lastmod: '2027-01-01', changefreq: 'monthly', priority: '1.0' },
+  { path: '/contact.html', lastmod: '2027-01-01', changefreq: 'monthly', priority: '0.7' },
   { path: '/privacy.html', lastmod: PAGES_LASTMOD, changefreq: 'yearly', priority: '0.3' },
   { path: '/legal.html', lastmod: PAGES_LASTMOD, changefreq: 'yearly', priority: '0.2' },
 ];

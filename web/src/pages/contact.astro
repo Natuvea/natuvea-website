@@ -22,6 +22,10 @@ import { company } from '../site';
         <p class="value"><a href={`mailto:${company.email}`}>{company.email}</a></p>
       </div>
       <div>
+        <p class="label">Phone</p>
+        <p class="value phone"><a href={`tel:${company.phone.replaceAll(' ', '')}`}>{company.phone}</a></p>
+      </div>
+      <div>
         <p class="label">Registered office</p>
         <p class="value">{company.name}<br>{company.address.street}<br>{company.address.locality}<br>{company.address.region}<br>{company.address.postcode}<br>{company.address.country}</p>
       </div>
